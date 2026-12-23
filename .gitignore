@@ -1,0 +1,20 @@
+# Nada de datos ni modelos: licencias de terceros, privacidad y tamano
+/datos/**
+!/datos/
+!/datos/commons/
+!/datos/commons/lista.csv
+!/datos/commons/clases_extra.txt
+/modelos/
+*.pt
+*.bin
+*.parquet
+*.zip
+*.db
+*.jpg
+
+# Entorno y registros locales
+.venv/
+__pycache__/
+*.log
+.env
+.claude/

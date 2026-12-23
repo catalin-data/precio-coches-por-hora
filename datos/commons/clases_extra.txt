@@ -1,0 +1,21 @@
+Peugeot|208 (2019+)|208|2019|Peugeot 208 B
+Peugeot|2008 (2019+)|2008|2020|Peugeot 2008 B
+Peugeot|308 (2021+)|308|2021|Peugeot 308 C
+Peugeot|408|408|2022|Peugeot 408 (crossover)
+Peugeot|3008 (2023+)|3008|2024|Peugeot 3008 C
+Citroen|C4 (2020+)|C4|2020|Citroën C4 (2020);Citroën ë-C4
+Citroen|C3 (2016+)|C3|2017|Citroën C3 (3rd generation)
+Citroen|C3 (2024+)|C3|2024|Citroën C3 (4th generation)
+BMW|X1 (2022+)|X1|2022|BMW U11
+BMW|X5 (2018+)|X5|2018|BMW G05
+BMW|X3 (2024+)|X3|2024|BMW G45
+MG|MG3 (2024+)|MG3|2024|MG 3 (3rd generation)
+Porsche|Cayenne (2018+)|Cayenne|2018|Porsche PO536;Porsche Cayenne Coupé
+Honda|HR-V (2021+)|HR-V|2021|Honda HR-V (3rd generation)
+Honda|Jazz (2020+)|Jazz|2020|Honda Jazz (4th generation)
+Mitsubishi|ASX (2023+)|ASX|2023|Mitsubishi ASX (2nd generation)
+Peugeot|Partner (2018+)|Partner|2018|Peugeot Partner Mk3
+Volkswagen|Caddy (2020+)|Caddy|2020|Volkswagen Caddy Typ SB
+SEAT|Ibiza (2017+)|Ibiza|2017|Seat Ibiza 6F
+Volkswagen|Polo (2017+)|Polo|2018|Volkswagen Polo VI
+SKODA|Superb (2024+)|Superb|2024|Škoda Superb IV

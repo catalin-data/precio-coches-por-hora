@@ -1,0 +1,10 @@
+# Con GPU NVIDIA, instala antes torch y torchvision siguiendo https://pytorch.org/get-started/locally/
+torch>=2.14
+torchvision>=0.29
+ultralytics>=8.4
+numpy
+pandas>=3.0
+scipy
+pillow
+pyarrow
+requests
