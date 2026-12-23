@@ -6,18 +6,26 @@ y mide cuánto se degrada esa identificación al anochecer.
 > **English summary.** Can a camera still act as a *capable guardian* after dark? Computer vision on public traffic
 > cameras in Madrid: detect cars (YOLO11), classify 549 model classes (ConvNeXt-Tiny) and price them. At dusk, median
 > model confidence fell from about 0.3 to 0.04 and had not recovered by 22:00, yet the system kept returning a model and a price.
-> Exploratory, one day of data: it measures identification, not crime.
+> Hypothesis: that loss of certainty may open a window of opportunity for crime. Only the first half is supported here:
+> this is one exploratory day of data, and it measures identification, not crime.
 
 ## La hipótesis
 
 La teoría de las actividades rutinarias ([Cohen y Felson, 1979](https://doi.org/10.2307/2094589)) sostiene que un delito
 necesita que coincidan un infractor motivado, un objetivo adecuado y la **ausencia de un guardián capaz**. Una cámara
-puede ejercer de guardián, pero solo aporta una identificación si la imagen lo permite.
+que graba pero no permite identificar es un guardián a medias: está presente, pero no es capaz.
 
-> **Al anochecer, una cámara puede dejar de ser un guardián capaz sin que nadie lo note: sigue grabando, y la IA sigue
-> dando respuestas, pero ya no permite identificar un vehículo.**
+> **De noche, estas cámaras graban, pero no dan certeza, y esa pérdida de certeza puede abrir la puerta al delito.**
 
-Si es cierta, la capacidad de identificar debería caer con la luz, y no a una hora cualquiera, y seguir baja toda la noche.
+La hipótesis tiene dos partes:
+
+| | Afirmación | Estado |
+|---|---|---|
+| 1 | Al irse la luz, la cámara deja de permitir identificar un vehículo, aunque siga grabando y la IA siga respondiendo | **Los datos la apoyan**, con un solo día |
+| 2 | Eso crea una oportunidad: es más difícil seguir el rastro del vehículo, baja el riesgo de ser descubierto y quien delinque puede aprovecharlo si lo sabe | **Sin comprobar**: aquí no se miden delitos |
+
+Si la primera es cierta, la capacidad de identificar debería caer con la luz, y no a una hora cualquiera, y seguir baja
+toda la noche.
 
 ## El resultado
 
@@ -28,7 +36,7 @@ Si es cierta, la capacidad de identificar debería caer con la luz, y no a una h
 | 18:00-18:30, anochece | 0,08 | 57 % |
 | 18:30-22:00, de noche | 0,04-0,05 | 69-78 % |
 
-**Los datos son compatibles con la hipótesis**, pero no la demuestran:
+**Los datos son compatibles con la primera parte**, pero no bastan para demostrarla:
 
 - **La caída coincide con el anochecer** y no se recupera hasta el final de la medición, a las 22:00.
 - **A ojo tampoco se pudo:** en 40 recortes nocturnos no se logró asegurar el modelo de ninguno. Los coches salen movidos.
@@ -43,14 +51,19 @@ el resultado no se puede trasladar a cámaras policiales o de matrículas.
 **Cómo surgió:** el proyecto empezó con otra pregunta, si a última hora pasan coches más caros. Esta hipótesis se formuló
 después de ver los datos, así que es exploratoria y hay que ponerla a prueba con días nuevos.
 
-## Un ejemplo del riesgo: el precio que subía de noche
+## El precio como señal de alarma
+
+El precio era la pregunta inicial y acabó siendo útil para otra cosa: resume en una sola cifra lo que el modelo cree ver.
+Si cambia de forma brusca justo cuando se va la luz, puede que no haya cambiado el tráfico, sino la capacidad del modelo
+para identificar. Por sí solo no lo demuestra, así que hay que mirarlo junto a la confianza.
 
 La primera comparación decía que entre las 21:00 y las 22:00 los coches eran un **21,7 % más caros** que entre las 17:00 y
 las 19:00. Parecía un hallazgo, pero no era fiable: **no se puede afirmar que de noche pasen coches más caros.**
 
 ![Precio estimado y confianza del modelo por media hora](docs/perfil.svg)
 
-El precio salta al anochecer, justo cuando el modelo deja de reconocer los coches, y no a las 21:00.
+El precio medio estimado pasa de unos 26.000 € a las 17:00 a casi 35.000 € a las 21:30, mientras la confianza mediana cae
+de 0,28 a 0,04. El salto llega al anochecer, justo cuando el modelo deja de reconocer los coches, y no a las 21:00.
 
 Diferencia respecto a 21:00-22:00 (122 coches), a igualdad de cámara, con las mismas imágenes y dos versiones del modelo.
 Entre corchetes, intervalo del 95 %:
@@ -169,8 +182,11 @@ en cadena, cada una a partir de la anterior.
   identificar. Al volver a preparar los datos salen 547 clases.
 - Una diferencia de precio tampoco probaría quién conduce.
 
-**Para poner a prueba la hipótesis:** etiquetar a mano coches de día y de noche en días nuevos, medir aciertos en vez de
+**Para la primera parte de la hipótesis:** etiquetar a mano coches de día y de noche en días nuevos, medir aciertos en vez de
 confianza y comparar la misma hora con luz y sin luz, en invierno y en verano.
+
+**Para la segunda parte:** cruzar la calidad de imagen de cada cámara con los delitos registrados por hora y zona, teniendo
+en cuenta que la noche también cambia el tráfico, la gente en la calle y la iluminación.
 
 **Para la pregunta del precio:** repetirlo entre finales de mayo y mediados de julio, cuando en Madrid hay luz hasta cerca de las 21:45, con
 franjas de 17:00-19:00 y 21:00-21:30, durante 20-30 días laborables y con los fines de semana como control.
