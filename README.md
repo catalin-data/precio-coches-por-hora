@@ -159,7 +159,3 @@ Los **datos no se incluyen** y tienen sus propias condiciones:
 | Cámaras de la DGT | Comprueba sus condiciones antes de redistribuir imágenes |
 
 El modelo entrenado no se publica porque combina fotos con licencias «no comercial» y «compartir igual».
-
-## Autoría
-
-Idea y dirección del proyecto: [@catalin-data](https://github.com/catalin-data). Código y análisis desarrollados con ayuda de IA (Claude Code).
