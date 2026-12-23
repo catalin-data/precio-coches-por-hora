@@ -51,6 +51,30 @@ el resultado no se puede trasladar a cámaras policiales o de matrículas.
 **Cómo surgió:** el proyecto empezó con otra pregunta, si a última hora pasan coches más caros. Esta hipótesis se formuló
 después de ver los datos, así que es exploratoria y hay que ponerla a prueba con días nuevos.
 
+## Cuando el modelo falla, el guardián desaparece
+
+Estas cámaras están pensadas para ver el tráfico, no para identificar coches. Con poca luz los vehículos salen movidos:
+donde de día había una parrilla, unos faros y una silueta, de noche queda una estela. La información que permitiría
+identificar el coche apenas llega a la imagen, y ninguna IA puede recuperar con certeza lo que la cámara no captó.
+
+Ahí el fallo técnico se cruza con la teoría de las actividades rutinarias:
+
+| Elemento del delito | Qué pasa al anochecer |
+|---|---|
+| Infractor motivado | Puede actuar a cualquier hora |
+| Objetivo adecuado | Sigue ahí |
+| Ausencia de un guardián capaz | **Es lo que cambia:** la cámara sigue encendida, pero ya no permite decir qué coche pasó |
+
+Visto así, el fallo del modelo es una forma indirecta de medir cuándo el guardián deja de ser capaz. En ese hueco se
+abriría la puerta al delito: hay cámara, pero no certeza; hay grabación, pero quizá no una prueba útil.
+
+Dos cautelas:
+
+- **El modelo también puede fallar por limitaciones propias**, no solo por la imagen. Que a ojo tampoco se pudiera
+  asegurar ningún modelo apunta a la imagen, pero no lo demuestra.
+- **La causa probable del movimiento es una exposición más larga con poca luz**, aunque no se han podido comprobar los
+  ajustes de las cámaras.
+
 ## El precio como señal de alarma
 
 El precio era la pregunta inicial y acabó siendo útil para otra cosa: resume en una sola cifra lo que el modelo cree ver.
