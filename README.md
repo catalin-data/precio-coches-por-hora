@@ -1,23 +1,56 @@
-# ¿Pasan coches más caros de noche?
+# ¿Quién vigila cuando la cámara no ve?
 
 Visión por computador sobre cámaras públicas de tráfico: detecta coches, estima su modelo y su precio de segunda mano,
-y compara el precio medio entre dos franjas horarias.
+y mide cuánto se degrada esa identificación al anochecer.
 
-> **English summary.** Computer vision on public traffic cameras in Madrid: detect cars (YOLO11), classify 549
-> model classes (ConvNeXt-Tiny trained on simulated traffic-camera crops), price them and compare time slots.
-> The first run showed +21.7 % at night. Robustness checks showed the figure is not reliable, so the result is reported as inconclusive.
+> **English summary.** Can a camera still act as a *capable guardian* after dark? Computer vision on public traffic
+> cameras in Madrid: detect cars (YOLO11), classify 549 model classes (ConvNeXt-Tiny) and price them. At dusk, median
+> model confidence fell from about 0.3 to 0.04 and had not recovered by 22:00, yet the system kept returning a model and a price.
+> Exploratory, one day of data: it measures identification, not crime.
 
-**La hipótesis:** entre las 21:00 y las 22:00 pasan coches más caros que entre las 17:00 y las 19:00, porque a esa hora
-salen de trabajar los directivos.
+## La hipótesis
 
-**El resultado:** el primer día de datos dio **+21,7 %** a favor de la noche. Parecía confirmarla, pero las comprobaciones
-mostraron que esa cifra no es fiable. **El estudio no es concluyente: ni confirma ni desmiente la hipótesis.**
+La teoría de las actividades rutinarias ([Cohen y Felson, 1979](https://doi.org/10.2307/2094589)) sostiene que un delito
+necesita que coincidan un infractor motivado, un objetivo adecuado y la **ausencia de un guardián capaz**. Una cámara
+puede ejercer de guardián, pero solo aporta una identificación si la imagen lo permite.
+
+> **Al anochecer, una cámara puede dejar de ser un guardián capaz sin que nadie lo note: sigue grabando, y la IA sigue
+> dando respuestas, pero ya no permite identificar un vehículo.**
+
+Si es cierta, la capacidad de identificar debería caer con la luz, y no a una hora cualquiera, y seguir baja toda la noche.
+
+## El resultado
+
+| Tramo (22-12-2026) | Confianza mediana, por media hora | Coches con confianza menor de 0,1 |
+|---|---|---|
+| 13:30-17:30, con luz | 0,25-0,37 | 5-13 % |
+| 17:30-18:00, atardecer | 0,22 | 22 % |
+| 18:00-18:30, anochece | 0,08 | 57 % |
+| 18:30-22:00, de noche | 0,04-0,05 | 69-78 % |
+
+**Los datos son compatibles con la hipótesis**, pero no la demuestran:
+
+- **La caída coincide con el anochecer** y no se recupera hasta el final de la medición, a las 22:00.
+- **A ojo tampoco se pudo:** en 40 recortes nocturnos no se logró asegurar el modelo de ninguno. Los coches salen movidos.
+- **El sistema no avisa por sí solo:** sigue asignando un modelo, y casi siempre un precio, a cada coche.
+
+La confianza es lo seguro que se muestra el modelo, no su porcentaje de aciertos.
+
+**Lo que este estudio no mide:** delitos, robos ni efecto disuasorio. Una cámara que no identifica todavía puede disuadir
+si el infractor no lo sabe. Además, estas cámaras se instalaron para ver el tráfico, no para identificar coches, así que
+el resultado no se puede trasladar a cámaras policiales o de matrículas.
+
+**Cómo surgió:** el proyecto empezó con otra pregunta, si a última hora pasan coches más caros. Esta hipótesis se formuló
+después de ver los datos, así que es exploratoria y hay que ponerla a prueba con días nuevos.
+
+## Un ejemplo del riesgo: el precio que subía de noche
+
+La primera comparación decía que entre las 21:00 y las 22:00 los coches eran un **21,7 % más caros** que entre las 17:00 y
+las 19:00. Parecía un hallazgo, pero no era fiable: **no se puede afirmar que de noche pasen coches más caros.**
 
 ![Precio estimado y confianza del modelo por media hora](docs/perfil.svg)
 
 El precio salta al anochecer, justo cuando el modelo deja de reconocer los coches, y no a las 21:00.
-
-## Por qué no me creo el +21,7 %
 
 Diferencia respecto a 21:00-22:00 (122 coches), a igualdad de cámara, con las mismas imágenes y dos versiones del modelo.
 Entre corchetes, intervalo del 95 %:
@@ -30,8 +63,6 @@ Entre corchetes, intervalo del 95 %:
 | 19:00-21:00, a oscuras | 481 | +5,0 % [-2,5, +13,2] | +1,2 % [-5,4, +8,1] |
 
 - **Depende de la versión del modelo**, aunque las imágenes sean las mismas.
-- **De noche los coches salen movidos.** La confianza mediana cae de 0,25 a 0,04, y en 40 recortes nocturnos tampoco se
-  pudo asegurar a ojo el modelo de ninguno.
 - **Entre franjas igual de oscuras no se distingue diferencia.** Tampoco demuestra que no exista: ahí el modelo casi adivina.
 - **Es un solo día** (22-12-2026), en semana de Navidad. El intervalo no recoge la variación entre días.
 
@@ -63,7 +94,7 @@ resolución y ruido.
 | `entrenar.py` | Simulación de la cámara y entrenamiento |
 | `identificar.py` | Detecta, identifica y valora cada coche |
 | `analizar.py` | Compara dos franjas y avisa si no es fiable |
-| `comprobaciones.py` | Márgenes de error, perfil por media hora y comparación entre versiones |
+| `comprobaciones.py` | Márgenes de error, precio y confianza por media hora, y comparación entre versiones |
 | `validar.py`, `revisar.py`, `placebo.py` | Acierto simulado, prueba a ciegas y control con coches difuminados |
 
 ## Acierto del modelo (versión 4)
@@ -138,7 +169,10 @@ en cadena, cada una a partir de la anterior.
   identificar. Al volver a preparar los datos salen 547 clases.
 - Una diferencia de precio tampoco probaría quién conduce.
 
-**Siguiente paso:** repetirlo entre finales de mayo y mediados de julio, cuando en Madrid hay luz hasta cerca de las 21:45, con
+**Para poner a prueba la hipótesis:** etiquetar a mano coches de día y de noche en días nuevos, medir aciertos en vez de
+confianza y comparar la misma hora con luz y sin luz, en invierno y en verano.
+
+**Para la pregunta del precio:** repetirlo entre finales de mayo y mediados de julio, cuando en Madrid hay luz hasta cerca de las 21:45, con
 franjas de 17:00-19:00 y 21:00-21:30, durante 20-30 días laborables y con los fines de semana como control.
 
 ## Privacidad

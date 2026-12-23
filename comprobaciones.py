@@ -66,7 +66,8 @@ def perfil(d, minimo=20):
     ref = "17:00" if (d.t == "17:00").any() else d.t.min()
     x = pd.get_dummies(d[["camara", "t"]], dtype=float).drop(columns=[f"t_{ref}"])
     b = dict(zip(x.columns, np.linalg.lstsq(x.to_numpy(), np.log(d.precio.to_numpy()), rcond=None)[0]))
-    g = d.groupby("t").agg(coches=("precio", "size"), media=("precio", "mean"), confianza=("confianza", "median"))
+    g = d.groupby("t").agg(coches=("precio", "size"), media=("precio", "mean"), confianza=("confianza", "median"),
+                           dudosos=("confianza", lambda s: (s < 0.1).mean()))
     g[f"vs_{ref}"] = [np.expm1(b.get(f"t_{t}", 0)) for t in g.index]
     return g
 
